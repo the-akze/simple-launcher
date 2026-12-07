@@ -1,0 +1,105 @@
+* {
+    font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+    color: white;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #111111;
+    box-shadow: inset 0px 0px 0px 1px #ffffff11;
+}
+
+.container {
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    height: fit-content;
+    max-height: 400px;
+    overflow: hidden;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.dragger {
+    display: block;
+    app-region: drag;
+    flex-shrink: 0;
+    align-self: center;
+    width: 25px;
+    height: 25px;
+    margin-left: 7px;
+    margin-right: 7px;
+    background-color: #555555;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 8px;
+    margin: 0;
+    border: none;
+    background-color: #202020;
+    outline: none;
+    font-size: 1rem;
+
+    box-sizing: border-box;
+    border: solid 1px #ffffff11;
+    border-right: none;
+}
+
+.container:has(.result-container .result) .input-container input {
+    border-bottom-color: transparent;
+}
+
+.result-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.result {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 12px;
+    user-select: none;
+    font-size: 0.8rem;
+
+    transition: 0.05s linear;
+
+    & p {
+        margin: 0;
+        padding: 0;
+        font-size: 1em;
+    }
+
+    &.highlighted {
+        outline: none;
+        background-color: #ffffff22;
+        font-size: 1rem;
+        box-shadow: 0px 0px 10px #00000077;
+    }
+
+    & img {
+        width: 1.2em;
+        height: 1.2em;
+        padding: 0;
+        margin: 0;
+        
+        &[src=""], &:not([src]) {
+            display: none;
+        }
+    }
+}

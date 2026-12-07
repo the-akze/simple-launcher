@@ -1,0 +1,17 @@
+{
+  "name": "simple-launcher",
+  "version": "0.1.0",
+  "description": "",
+  "license": "SEE LICENSE IN LICENSE FILE",
+  "author": "",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-reload": "^2.0.0-alpha.1"
+  }
+}
