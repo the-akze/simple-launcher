@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, nativeImage, globalShortcut } = require("electron");
+const { app, BrowserWindow, ipcMain, nativeImage, globalShortcut, screen } = require("electron");
 const path = require('node:path');
 const util = require('node:util');
 const crypto = require('node:crypto');
@@ -134,6 +134,19 @@ app.whenReady().then(() => {
     if (!registered) {
         console.error('global shortcut registration failed');
     }
+
+    mainWindow.on('move', () => {
+        const winBounds = mainWindow.getBounds();
+        const display = screen.getDisplayMatching(winBounds);
+        const { x: areaX, y: areaY, width: areaW, height: areaH } = display.workArea;
+
+        const clampedX = Math.max(areaX, Math.min(winBounds.x, areaX + areaW - winBounds.width));
+        const clampedY = Math.max(areaY, Math.min(winBounds.y, areaY + areaH - winBounds.height));
+
+        if (clampedX !== winBounds.x || clampedY !== winBounds.y) {
+            mainWindow.setPosition(clampedX, clampedY);
+        }
+    });
 });
 
 app.on('will-quit', () => {
