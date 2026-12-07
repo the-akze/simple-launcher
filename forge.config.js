@@ -4,7 +4,8 @@ const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 module.exports = {
   packagerConfig: {
     asar: true,
-    icon: './assets/simple-launcher-app-icon.icon'
+    icon: './assets/simple-launcher-app-icon.icon',
+    appBundleId: 'com.akze.simple-launcher',
   },
   rebuildConfig: {},
   makers: [
