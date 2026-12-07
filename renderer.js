@@ -25,6 +25,7 @@ async function performAndShowSearch(query) {
     let resultElements = searchResult.map((r, i) => {
         let resultEl = document.createElement("div");
         resultEl.classList.add("result");
+        if (r.bold) resultEl.classList.add("bold");
         resultEl.setAttribute("data-result-index", i);
         resultEl.tabIndex = i + 1;
 
@@ -69,11 +70,7 @@ function clearInput() {
 
 function triggerResult(index, alternative = false) {
     let result = latestResultData.resultsCopy[index];
-    let command = alternative ? result.alternativeCommand : result.command;
-    if (command) {
-        helper.exec(command, true);
-        window.electronAPI.escapeWindow();
-    }
+    if (result.trigger(alternative)) window.electronAPI.escapeWindow();
 }
 
 resultContainerEl.addEventListener("mouseover", e => {

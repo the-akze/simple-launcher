@@ -6,8 +6,9 @@ export class Result {
     icon = '';
     command = '';
     alternativeCommand = '';
+    bold = false;
 
-    constructor(label, icon, command, alternativeCommand) {
+    constructor(label, icon, command, alternativeCommand, bold = false) {
         if (new.target === Result) {
             throw new Error("Cannot instantiate abstract class Result.");
         }
@@ -16,6 +17,16 @@ export class Result {
         this.icon = icon;
         this.command = command;
         this.alternativeCommand = alternativeCommand;
+        this.bold = bold;
+    }
+
+    trigger(alternative = false) {
+        let cmd = (alternative && !!this.alternativeCommand) ? this.alternativeCommand : this.command;
+        if (cmd) {
+            helper.exec(cmd, true);
+            return true;
+        }
+        return false;
     }
 
     static async searchAll(query = '') {
@@ -23,12 +34,55 @@ export class Result {
         return [
             ...(await UserShortcutResult.search(q)),
             ...(await MathResult.search(q)),
+            ...(await InternalOptionResult.search(q)),
             ...(await AppResult.search(q)),
         ]
     }
 
     static async search(query = '') {
         return [];
+    }
+}
+
+export class InternalOptionResult extends Result {
+    action = () => {};
+
+    constructor(label, action) {
+        super(
+            label,
+            '',
+            '',
+            '',
+            true,
+        );
+
+        if (typeof action === 'function') this.action = action;
+    }
+
+    trigger() {
+        this.action();
+    }
+
+    static async search(query = '') {
+        if (!query) return [];
+
+        let options = [
+            {
+                label: "QUIT/EXIT SIMPLE LAUNCHER",
+                action: window.electronAPI.quitApp,
+            }
+        ];
+
+        let result = fuzzysort.go(
+            query,
+            options,
+            {
+                key: 'label',
+                limit: 0,
+            },
+        );
+
+        return result.map(value => new InternalOptionResult(value.obj.label, value.obj.action));
     }
 }
 
@@ -107,7 +161,7 @@ export class AppResult extends Result {
 
 export class MathResult extends Result {
     constructor(label, value) {
-        let cmd = `echo "${value}" | pbcopy`;
+        let cmd = `printf "${value}" | pbcopy`;
         super(
             label,
             '', // TODO:

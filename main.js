@@ -86,6 +86,10 @@ ipcMain.handle('resizeWindow', (event, width, height) => {
     mainWindow?.setSize(width ?? w, height ?? h);
 });
 
+ipcMain.handle('quitApp', () => {
+    app.quit();
+});
+
 let mainWindow;
 
 app.whenReady().then(() => {

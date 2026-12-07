@@ -7,4 +7,5 @@ contextBridge.exposeInMainWorld("electronAPI", {
     getCachedAppIconPath: (appPath) => ipcRenderer.invoke('getCachedAppIconPath', appPath),
     escapeWindow: () => ipcRenderer.invoke('escapeWindow'),
     resizeWindow: (width, height) => ipcRenderer.invoke('resizeWindow', width, height),
+    quitApp: () => ipcRenderer.invoke('quitApp'),
 });

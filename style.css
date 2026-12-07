@@ -102,4 +102,8 @@ html, body {
             display: none;
         }
     }
+
+    &.bold p {
+        font-weight: 800;
+    }
 }
