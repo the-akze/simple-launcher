@@ -6,9 +6,11 @@ const fs = require('node:fs/promises');
 const { exec: _exec, spawn } = require('node:child_process');
 const exec = util.promisify(_exec);
 
-require('electron-reload')(__dirname, {
-  electron: require(`${__dirname}/node_modules/electron`)
-});
+if (!app.isPackaged) {
+    require('electron-reload')(__dirname, {
+        electron: require(`${__dirname}/node_modules/electron`)
+    });
+}
 
 const cacheDir = path.join(app.getPath('userData'), 'icon-cache');
 
