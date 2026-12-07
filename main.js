@@ -89,6 +89,8 @@ ipcMain.handle('resizeWindow', (event, width, height) => {
 let mainWindow;
 
 app.whenReady().then(() => {
+    app.dock?.hide();
+
     mainWindow = new BrowserWindow({
         width: 400,
         height: 400,
